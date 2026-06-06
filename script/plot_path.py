@@ -1,9 +1,10 @@
 import matplotlib.pyplot as plt
 import numpy as np
 import sys
+import os
 def plot_path():
     label=['ground truth','path 1','path 2']
-    name = str(sys.argv[1]).split('.')[-2].split('/')[-1]
+    name = os.path.basename(str(sys.argv[1]).rsplit('.', 1)[0])
     print(name)
     for i in range(1, len(sys.argv)):
         path_vo = np.loadtxt(sys.argv[i]) 
@@ -21,7 +22,7 @@ def plot_path():
     plt.ylabel('y/m')
     plt.title('PATH')
     plt.legend()
-    plt.savefig('result/'+name+'.pdf')
+    plt.savefig(os.path.join('result', name+'.pdf'))
     plt.show()
 
 def plot_scale_filter(window=20):

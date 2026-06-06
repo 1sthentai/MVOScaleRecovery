@@ -12,6 +12,7 @@ the processure is as follows:
 # 5+6 is done by scale_estimator
 '''
 import sys
+import os
 import numpy as np
 import cv2
 from thirdparty.MonocularVO.visual_odometry import PinholeCamera, VisualOdometry
@@ -34,7 +35,13 @@ def main():
     if len(sys.argv)>2:
         tag = sys.argv[2]
     #    real_scale = np.loadtxt(sys.argv[2])
-    res_addr = 'evaluate_result/'+data_path.split('.')[-4].split('/')[-1]+'_'
+    base = os.path.basename(data_path)
+    parts = data_path.replace(os.path.sep, '/').split('.')
+    if len(parts) >= 4:
+        name = parts[-4].split('/')[-1]
+    else:
+        name = os.path.splitext(base)[0]
+    res_addr = os.path.join('evaluate_result', name + '_')
     scale_estimator = ScaleEstimator(absolute_reference = param.camera_h,window_size=5)
     #reconstructer = Reconstruct(cam)
     image_id = 0
